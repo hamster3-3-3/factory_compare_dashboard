@@ -327,8 +327,8 @@ body.changeover-mode #queryTypeCard ~ section:not(#changeoverWorkspace),body.cha
                 <option value="sales">營業額</option>
                 <option value="scrapAmt">報廢額</option>
                 <option value="scrapRate">報廢率</option>
-                <option value="overuseAmt">超用A(多產)</option>
-                <option value="overuseAmtB" data-post-may-only="1">超用B(多產-廢棄)</option>
+                <option value="overuseAmt">多產</option>
+                <option value="overuseAmtB" data-post-may-only="1">超用</option>
                 <option value="overuseNetRate">超用率</option>
                 <option value="overuseRate">多產率</option>
               </select>
@@ -731,8 +731,8 @@ function isPostMayOveruseLayout(data=null){
 }
 function overuseAmtAValue(row){ return Number(row?.overuseAmt) || 0; }
 function overuseAmtBValue(row){ return overuseAmtAValue(row) - (Number(row?.scrapAmt) || 0); }
-function overuseAmtALabel(){ return state._postMayOveruseLayout ? "超用A(多產)" : "超用金額(多產-廢棄)"; }
-function overuseAmtBLabel(){ return "超用B(多產-廢棄)"; }
+function overuseAmtALabel(){ return state._postMayOveruseLayout ? "多產" : "超用金額(多產-廢棄)"; }
+function overuseAmtBLabel(){ return "超用"; }
 function metricLabel(k){
   if (k === "overuseAmt") return overuseAmtALabel();
   if (k === "overuseAmtB") return overuseAmtBLabel();
@@ -745,8 +745,8 @@ function metricLabel(k){
   }[k] || k;
 }
 function metricLabelForChart(k){
-  if (k === "overuseAmt") return state._postMayOveruseLayout ? "超用A" : metricLabel(k);
-  if (k === "overuseAmtB") return state._postMayOveruseLayout ? "超用B" : metricLabel(k);
+  if (k === "overuseAmt") return state._postMayOveruseLayout ? "多產" : metricLabel(k);
+  if (k === "overuseAmtB") return state._postMayOveruseLayout ? "超用" : metricLabel(k);
   return metricLabel(k);
 }
 function displayMetricKeys(data=null){
@@ -2258,7 +2258,7 @@ function renderCharts(data){
 
   // 區間 KPI 比較：拿掉營業額；金額使用左側 Y 軸，百分比使用右側 Y 軸
   // 比率欄位順序：多產率 → 報廢率 → 超用率；報廢率與超用率加上 0.25% KPI 紅線。
-  const barLabels = ["報廢額", "超用B(多產-廢棄)", "多產率", "報廢率", "超用率"];
+  const barLabels = ["報廢額", "超用", "多產率", "報廢率", "超用率"];
   const barMetricByIndex = ["scrapAmt", "overuseAmt", "overuseRate", "scrapRate", "overuseNetRate"];
   destroyChart("bar");
   state.charts.bar = new Chart($("barChart").getContext("2d"), {
@@ -2692,7 +2692,7 @@ function topRateSideAmountLabel(metric){
   const amountMetric = topRateSideAmountMetric(metric);
   if (!amountMetric) return "";
   if (amountMetric === "scrapAmt") return "報廢金額";
-  if (amountMetric === "overuseAmtB") return "超用B金額";
+  if (amountMetric === "overuseAmtB") return "超用金額";
   return "超用金額";
 }
 
@@ -3888,8 +3888,8 @@ function getDailyDetailColumns(){
     const usePostMay = isPostMayOveruseLayout();
     const overCols = usePostMay
       ? [
-          { label: "超用A(多產)", cell: r => fmtDailyMoney(r.overuseAmt), cls: "text-right mono" },
-          { label: "超用B(多產-廢棄)", cell: r => fmtDailyMoney(overuseAmtBValue(r)), cls: "text-right mono" }
+          { label: "多產", cell: r => fmtDailyMoney(r.overuseAmt), cls: "text-right mono" },
+          { label: "超用", cell: r => fmtDailyMoney(overuseAmtBValue(r)), cls: "text-right mono" }
         ]
       : [
           { label: "超用金額(多產-廢棄)", cell: r => fmtDailyMoney(r.overuseAmt), cls: "text-right mono" }
@@ -3916,8 +3916,8 @@ function getDailyDetailColumns(){
     const usePostMay = isPostMayOveruseLayout();
     const overCols = usePostMay
       ? [
-          { label: "超用A(多產)", cell: r => fmtDailyMoney(r.overuseAmt), cls: "text-right mono" },
-          { label: "超用B(多產-廢棄)", cell: r => fmtDailyMoney(overuseAmtBValue(r)), cls: "text-right mono" }
+          { label: "多產", cell: r => fmtDailyMoney(r.overuseAmt), cls: "text-right mono" },
+          { label: "超用", cell: r => fmtDailyMoney(overuseAmtBValue(r)), cls: "text-right mono" }
         ]
       : [
           { label: "超用金額(多產-廢棄)", cell: r => fmtDailyMoney(r.overuseAmt), cls: "text-right mono" }
@@ -4610,8 +4610,8 @@ const HALF_METRIC_OPTIONS = [
   ["sales", "營業額"],
   ["scrapAmt", "報廢額"],
   ["scrapRate", "報廢率"],
-  ["overuseAmt", "超用A(多產)"],
-  ["overuseAmtB", "超用B(多產-廢棄)", "postMay"],
+  ["overuseAmt", "多產"],
+  ["overuseAmtB", "超用", "postMay"],
   ["overuseNetRate", "超用率"],
   ["overuseRate", "多產率"]
 ];
